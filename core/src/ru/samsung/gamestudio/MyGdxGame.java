@@ -18,7 +18,7 @@ public class MyGdxGame extends Game {
 
 	public SpriteBatch batch;
 
-	ScreenGame screenGame;
+	public ScreenGame screenGame;
 	 public ScreenRestart screenRestart;
 	@Override
 	public void create () {

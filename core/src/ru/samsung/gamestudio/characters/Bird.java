@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 
 public class Bird {
     private int jumpHeight;
-    private final int maxHeightOfJump = 200;
+    private final int maxHeightOfJump = 100;
     private boolean jump;
 
     private int width;
@@ -29,7 +29,9 @@ public class Bird {
     public int getHeight() {
         return height;
     }
-
+    public void setY(int value) {
+        y = value;
+    }
 
     private int frameCounter;
 

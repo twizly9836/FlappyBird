@@ -32,7 +32,7 @@ public class ScreenGame implements Screen {
         this.myGdxGame = myGdxGame;
 
 
-        bird = new Bird(10, SCR_HEIGHT / 2, 10, 250, 200);
+        bird = new Bird(10, SCR_HEIGHT / 2, 7, 250, 200);
 
         initTubes();
         pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
@@ -48,6 +48,8 @@ public class ScreenGame implements Screen {
     public void show() {
         gamePoints = 0;
         isGameOver = false;
+        bird.setY(SCR_HEIGHT / 2);
+        initTubes();
     }
 
 
@@ -76,9 +78,9 @@ public class ScreenGame implements Screen {
         }
 
         if (isGameOver) {
+            myGdxGame.screenRestart.gamePoints = gamePoints;
             myGdxGame.setScreen(myGdxGame.screenRestart);
         }
-
 
         myGdxGame.camera.update();
         myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);

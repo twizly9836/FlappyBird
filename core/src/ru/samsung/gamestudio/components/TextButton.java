@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 
 public class TextButton {
 
+
     BitmapFont font;
 
     String text;
@@ -17,6 +18,12 @@ public class TextButton {
     int textX, textY;
     int buttonWidth, buttonHeight;
     int textWidth, textHeight;
+
+
+
+    public boolean isHit(int tx, int ty) {
+        return tx >= x && tx <= x + buttonWidth && ty >= y && ty <= y + buttonHeight;
+    }
 
     public TextButton(int x, int y, String text) {
         this.text = text;
