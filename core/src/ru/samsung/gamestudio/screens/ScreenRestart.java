@@ -22,7 +22,6 @@ public class ScreenRestart implements Screen {
     public ScreenRestart(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
         this.buttonMenu = new TextButton(100, 200, "Menu");
-
         pointCounter = new PointCounter(750, 530);
         buttonRestart = new TextButton(100, 500, "Restart");
         background = new MovingBackground("background/restart_bg.png");

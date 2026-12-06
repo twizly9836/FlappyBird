@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import ru.samsung.gamestudio.screens.ScreenGame;
 import ru.samsung.gamestudio.screens.ScreenMenu;
 import ru.samsung.gamestudio.screens.ScreenRestart;
+import ru.samsung.gamestudio.screens.ScreenShop;
 
 public class MyGdxGame extends Game {
 
@@ -22,9 +23,11 @@ public class MyGdxGame extends Game {
 
 	public ScreenGame screenGame;
 	public ScreenRestart screenRestart;
+	public ScreenShop screenShop;
+    public boolean coins;
 
 
-	@Override
+    @Override
 	public void create () {
 		batch = new SpriteBatch();
 		camera = new OrthographicCamera();
@@ -33,6 +36,7 @@ public class MyGdxGame extends Game {
 		screenMenu = new ScreenMenu(this);
 		screenGame = new ScreenGame(this);
 		screenRestart = new ScreenRestart(this);
+		screenShop = new ScreenShop(this);
 		setScreen(screenMenu);
 
 	}

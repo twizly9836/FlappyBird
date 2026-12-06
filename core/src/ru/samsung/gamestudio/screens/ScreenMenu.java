@@ -12,14 +12,16 @@ import ru.samsung.gamestudio.components.TextButton;
 
 public class ScreenMenu implements Screen {
     private TextButton buttonStart;
+    private TextButton buttonShop;
 
     private TextButton buttonExit;
     private MovingBackground background;
     private MyGdxGame myGdxGame;
     public ScreenMenu(MyGdxGame myGdxGame) {
 
-        buttonStart = new TextButton(100, 200, "Start");
+        buttonStart = new TextButton(100, 100, "Start");
         buttonExit = new TextButton(100, 500, "Exit");
+        buttonShop = new TextButton(100, 300, "Shop");
         this.myGdxGame = myGdxGame;
         background = new MovingBackground("background/restart_bg.png");
     }
@@ -43,6 +45,9 @@ public class ScreenMenu implements Screen {
                 Gdx.app.exit();
 
             }
+            if (buttonShop.isHit((int) touch.x, (int) touch.y)) {
+                myGdxGame.setScreen(myGdxGame.screenShop);
+            }
         }
         ScreenUtils.clear(1, 0, 0, 1);
 
@@ -53,6 +58,7 @@ public class ScreenMenu implements Screen {
         background.draw(myGdxGame.batch);
         buttonStart.draw(myGdxGame.batch);
         buttonExit.draw(myGdxGame.batch);
+        buttonShop.draw(myGdxGame.batch);
         myGdxGame.batch.end();
     }
 
@@ -81,5 +87,6 @@ public class ScreenMenu implements Screen {
         background.dispose();
         buttonExit.dispose();
         buttonStart.dispose();
+        buttonShop.dispose();
     }
 }
