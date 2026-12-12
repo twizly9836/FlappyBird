@@ -38,6 +38,8 @@ public class Bird {
 
     private Texture[] framesArray;
 
+    private Texture[] selectedSkinFrames;
+    private String[] selectedSkinPath;
 
     public Bird(int x, int y, int speed, int width, int height){
         this.x = x;
@@ -49,7 +51,6 @@ public class Bird {
                 new Texture("birdTiles/bird0.png"),
                 new Texture("birdTiles/bird1.png"),
                 new Texture("birdTiles/bird2.png"),
-                new Texture("birdTiles/bird1.png"),
         };
     }
 
@@ -66,20 +67,37 @@ public class Bird {
     }
 
     public void draw(Batch batch) {
-        int frameMultiplier = 10;
 
-        batch.draw(framesArray[frameCounter / frameMultiplier], x, y, width, height);
+        int frameIndex = (frameCounter / 8) % 3;
+
+        if (selectedSkinFrames == null) {
+
+            batch.draw(
+                    framesArray[frameIndex],
+                    x, y, width, height
+            );
+
+        } else {
+
+            Texture frame =
+                    selectedSkinFrames[
+                            frameIndex % selectedSkinFrames.length
+                            ];
+
+            batch.draw(frame, x, y, width, height);
+        }
 
         frameCounter++;
-
-        if (frameCounter == framesArray.length * frameMultiplier) {
-            frameCounter = 0;
-        }
     }
 
     public void dispose() {
         for (Texture frame : framesArray) {
             frame.dispose();
+        }
+        if (selectedSkinFrames != null) {
+            for (Texture frame : selectedSkinFrames) {
+                frame.dispose();
+            }
         }
     }
     public void onClick() {
@@ -91,6 +109,39 @@ public class Bird {
         if (y > SCR_HEIGHT) return false;
 
         return true;
+    }
+
+    public void setSkin(String imagePath) {
+        setSkin(new String[] {
+                imagePath,
+                imagePath,
+                imagePath
+        });
+    }
+
+    public void setSkin(String[] paths) {
+
+        if (paths == null || paths.length == 0)
+            return;
+
+        String[] selectedSkinPaths = new String[0];
+        if (selectedSkinPaths != null &&
+                selectedSkinPaths[0].equals(paths[0]))
+            return;
+
+        if (selectedSkinFrames != null) {
+            for (Texture texture : selectedSkinFrames) {
+                texture.dispose();
+            }
+        }
+
+        selectedSkinPaths = paths.clone();
+
+        selectedSkinFrames = new Texture[paths.length];
+
+        for (int i = 0; i < paths.length; i++) {
+            selectedSkinFrames[i] = new Texture(paths[i]);
+        }
     }
 
 

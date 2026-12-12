@@ -1,9 +1,12 @@
 package ru.samsung.gamestudio.screens;
 
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector3;
 
 import ru.samsung.gamestudio.MyGdxGame;
@@ -13,6 +16,10 @@ import ru.samsung.gamestudio.components.PointCounter;
 import ru.samsung.gamestudio.components.TextButton;
 
 public class ScreenShop implements Screen {
+    private static final float CARD_WIDTH = 0;
+    private static final float CARD_HEIGHT = 0;
+    private static final float BUTTON_WIDTH = 0;
+    private static final float BUTTON_HEIGHT = 0;
     public int coins = 100;
     PointCounter pointCounter;
     int gamePoints;
@@ -20,6 +27,11 @@ public class ScreenShop implements Screen {
     MyGdxGame myGdxGame;
     BitmapFont font;
 
+    private static final float
+    PREVIEW_WIDTH = 112;
+    private static final float
+    PREVIEW_HEIGHT = 92;
+    private float animationTime;
 
     private TextButton buttonShop;
 
@@ -50,30 +62,34 @@ public class ScreenShop implements Screen {
         };
 
     }
+    public String[] getSelectedSkinFramePaths() {
+        return skinElements[selectedSkin].getFramePaths();
+    }
 
     public boolean buySkin() {
         return buySkin(0);
     }
 
-    public boolean buySkin(int i) {
-        boolean result = true;
+    public boolean buySkin(int index) {
 
-        if (purchased[i]) {
-            selectedSkin = i;
+        if (index < 0 || index >= skinElements.length)
+            return false;
+
+        if (purchased[index]) {
+            selectedSkin = index;
             return true;
         }
-         else {
-            if (coins >= prices[i]) {
-                coins -= prices[i];
-                purchased[i] = true;
-                selectedSkin = i;
-                return true;
-            } else {
-                result = false;
-            }
 
-            return result;
-        }
+        int price = skinElements[index].getPrice();
+
+        if (coins < price)
+            return false;
+
+        coins -= price;
+        purchased[index] = true;
+        selectedSkin = index;
+
+        return true;
     }
 
 
@@ -90,21 +106,89 @@ public class ScreenShop implements Screen {
             myGdxGame.camera.unproject(touch);
 
 
-            for (int i = 0; i < skins.length; i++) {
+            for (int i = 0; i < skinElements.length; i++) {
 
-                if (touch.x >= buttonX[i] && touch.x <= buttonX[i] + buttonWidth &&
-                        touch.y >= buttonY[i] && touch.y <= buttonY[i] + buttonHeight) {
+                Skin skin = skinElements[i];
 
-                    if (buySkin(i)) {
-                        // Успешная покупка/выбор
-                        System.out.println("Skin " + skins[i] + " selected!");
-                        break;
-                    } else {
-                        // Не хватило денег
-                        System.out.println("Not enough coins!");
-                        break;
-                    }
+                float[] cardX = new float[0];
+                float x = cardX[i];
+                float[] cardY = new float[0];
+                float y = cardY[i];
+
+                // Название сверху
+                BitmapFont titleFont = null;
+                GlyphLayout title =
+                        new GlyphLayout(titleFont, skin.getName());
+
+                titleFont.draw(
+                        myGdxGame.batch,
+                        title,
+                        x + (CARD_WIDTH - title.width) / 2f,
+                        y + CARD_HEIGHT - 18
+                );
+
+                // Три изображения птицы
+                float previewY = y + 100;
+
+                for (int pose = 0; pose < 3; pose++) {
+
+                    float px = x + 48 + pose * 150;
+
+                    skin.drawFrame(
+                            myGdxGame.batch,
+                            pose,
+                            px,
+                            previewY,
+                            PREVIEW_WIDTH,
+                            PREVIEW_HEIGHT
+                    );
                 }
+
+                // Кнопка покупки
+                float buttonX =
+                        x + (CARD_WIDTH - BUTTON_WIDTH) / 2f;
+
+                float buttonY = y + 10;
+
+                TextureRegion buttonTexture = null;
+                myGdxGame.batch.draw(
+                        buttonTexture,
+                        buttonX,
+                        buttonY,
+                        BUTTON_WIDTH,
+                        BUTTON_HEIGHT
+                );
+
+                // Текст кнопки
+                font.getData().setScale(1.15f);
+
+                GlyphLayout action =
+                        new GlyphLayout(font, getButtonText(i));
+
+                font.draw(
+                        myGdxGame.batch,
+                        action,
+                        buttonX + (BUTTON_WIDTH - action.width) / 2f,
+                        buttonY + 48
+                );
+
+                // Цена внизу
+                String priceText =
+                        skin.getPrice() == 0
+                                ? "БЕСПЛАТНО"
+                                : skin.getPrice() + " МОНЕТ";
+
+                font.getData().setScale(0.9f);
+
+                GlyphLayout price =
+                        new GlyphLayout(font, priceText);
+
+                font.draw(
+                        myGdxGame.batch,
+                        price,
+                        buttonX + (BUTTON_WIDTH - price.width) / 2f,
+                        buttonY + 17
+                );
             }
         }
 
@@ -125,12 +209,15 @@ public class ScreenShop implements Screen {
 
     }
     private String getButtonText(int index) {
-        if (purchased[index]) {
-            return selectedSkin == index ? "Equipped" : "Equip";
-        } else {
-            return "Buy: " + prices[index];
-        }
+
+        if (!purchased[index])
+            return "КУПИТЬ";
+
+        return selectedSkin == index
+                ? "ВЫБРАНА"
+                : "ВЫБРАТЬ";
     }
+
 
 
 

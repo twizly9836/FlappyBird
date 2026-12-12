@@ -75,6 +75,7 @@ public class ScreenGame implements Screen {
                 tube.setPointReceived();
                 System.out.println(gamePoints);
             }
+            bird.setSkin(myGdxGame.screenShop.getSelectedSkinFramePaths());
         }
 
         if (isGameOver) {
