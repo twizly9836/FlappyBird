@@ -24,7 +24,7 @@ public class MyGdxGame extends Game {
 	public ScreenGame screenGame;
 	public ScreenRestart screenRestart;
 	public ScreenShop screenShop;
-    public boolean coins;
+    public int coins = 100;
 
 
     @Override

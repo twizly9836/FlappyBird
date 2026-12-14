@@ -2,28 +2,20 @@ package ru.samsung.gamestudio;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Skin {
 
-    private final String name;
-    private final int price;
-    private final String[] framePaths;
-    private final Texture[] frames = new Texture[3];
+    private String name;
+    private int price;
+    private String imagePath;
+    private Texture texture;
 
-    public Skin(String name, int price, String season) {
+    public Skin(String name, int price, String imagePath) {
         this.name = name;
         this.price = price;
+        this.imagePath = imagePath;
 
-        this.framePaths = new String[] {
-                "Skins/" + season + "_fly0.png",
-                "Skins/" + season + "_fly1.png",
-                "Skins/" + season + "_fly2.png"
-        };
-
-        for (int i = 0; i < frames.length; i++) {
-            frames[i] = new Texture(framePaths[i]);
-        }
+        texture = new Texture(imagePath);
     }
 
     public String getName() {
@@ -35,7 +27,11 @@ public class Skin {
     }
 
     public String[] getFramePaths() {
-        return framePaths.clone();
+        return new String[] {
+                imagePath,
+                imagePath,
+                imagePath
+        };
     }
 
     public void drawFrame(
@@ -46,18 +42,10 @@ public class Skin {
             float width,
             float height
     ) {
-        batch.draw(
-                frames[Math.floorMod(frame, frames.length)],
-                x, y, width, height
-        );
+        batch.draw(texture, x, y, width, height);
     }
 
     public void dispose() {
-        for (Texture frame : frames) {
-            frame.dispose();
-        }
-    }
-
-    public void draw(SpriteBatch batch) {
+        texture.dispose();
     }
 }

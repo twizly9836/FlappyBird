@@ -49,6 +49,7 @@ public class ScreenGame implements Screen {
         gamePoints = 0;
         isGameOver = false;
         bird.setY(SCR_HEIGHT / 2);
+        bird.setSkin(myGdxGame.screenShop.getSelectedSkinFramePaths());
         initTubes();
     }
 
@@ -75,7 +76,6 @@ public class ScreenGame implements Screen {
                 tube.setPointReceived();
                 System.out.println(gamePoints);
             }
-            bird.setSkin(myGdxGame.screenShop.getSelectedSkinFramePaths());
         }
 
         if (isGameOver) {

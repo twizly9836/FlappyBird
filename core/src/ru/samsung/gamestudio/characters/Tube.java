@@ -59,12 +59,22 @@ public class Tube {
     }
     public boolean isHit(Bird bird) {
 
+        boolean horizontalOverlap =
+                bird.getX() + bird.getWidth() > x &&
+                        bird.getX() < x + width;
 
-        if (bird.getY() <= gapY - gapHeight / 2 && bird.getX() + bird.getWidth() >= x && bird.getX() <= x)
-            return true;
-        if (bird.getY() + bird.getHeight() >= gapY + gapHeight / 2 && bird.getX() + bird.getWidth() >= x && bird.getX() <= x + width)
-            return true;
-        return false;
+        if (!horizontalOverlap) {
+            return false;
+        }
+
+        int birdBottom = bird.getY();
+        int birdTop = bird.getY() + bird.getHeight();
+
+        int gapBottom = gapY - gapHeight / 2;
+        int gapTop = gapY + gapHeight / 2;
+
+        return birdBottom < gapBottom ||
+                birdTop > gapTop;
     }
 
     public boolean needAddPoint(Bird bird) {

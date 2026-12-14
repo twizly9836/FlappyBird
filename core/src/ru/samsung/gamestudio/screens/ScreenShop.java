@@ -1,261 +1,282 @@
 package ru.samsung.gamestudio.screens;
 
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.g2d.Batch;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.ScreenUtils;
 
 import ru.samsung.gamestudio.MyGdxGame;
 import ru.samsung.gamestudio.Skin;
 import ru.samsung.gamestudio.components.MovingBackground;
-import ru.samsung.gamestudio.components.PointCounter;
-import ru.samsung.gamestudio.components.TextButton;
 
 public class ScreenShop implements Screen {
-    private static final float CARD_WIDTH = 0;
-    private static final float CARD_HEIGHT = 0;
-    private static final float BUTTON_WIDTH = 0;
-    private static final float BUTTON_HEIGHT = 0;
-    public int coins = 100;
-    PointCounter pointCounter;
-    int gamePoints;
-    MovingBackground background;
-    MyGdxGame myGdxGame;
-    BitmapFont font;
 
-    private static final float
-    PREVIEW_WIDTH = 112;
-    private static final float
-    PREVIEW_HEIGHT = 92;
-    private float animationTime;
+    private MyGdxGame game;
 
-    private TextButton buttonShop;
+    private MovingBackground background;
+    private BitmapFont font;
+    private Texture buttonTexture;
 
-    Skin[] skinElements;
-    public String[] skins = {"Skins/spring.png", "Skins/winter.png", "Skins/autumn.png", "Skins/summer.png"};
-    Skin spring = new Skin("Spring", 50, "birdTiles/bird0.png");
-    Skin autumn = new Skin("Autumn", 250, "birdTiles/bird0.png");
-    Skin winter = new Skin("Winter", 500, "birdTiles/bird0.png");
-    Skin summer = new Skin("Summer", 1000, "birdTiles/bird0.png");
-    public int[] prices = {100, 250,500, 1000 };
+    private Skin[] skins;
 
-    public boolean[] purchased = {true, false, false, false };
+    private boolean[] purchased = {
+            true, false, false, false
+    };
 
-    public int selectedSkin = 0;
-    private float[] buttonX = {100, 100, 100, 100};
-    private float[] buttonY = {300, 220, 140, 60};
+    private int selectedSkin = 0;
+
+    private float[] cardX = {
+            100, 660, 100, 660
+    };
+
+    private float[] cardY = {
+            380, 380, 110, 110
+    };
+
+    private float cardWidth = 520;
+    private float cardHeight = 220;
+
     private float buttonWidth = 150;
-    private float buttonHeight = 50;
+    private float buttonHeight = 55;
 
+    public ScreenShop(MyGdxGame game) {
 
-    public ScreenShop(MyGdxGame myGdxGame) {
-        this.myGdxGame = myGdxGame;
-        this.buttonShop = new TextButton(100, 300, "Shop");
-        background = new MovingBackground("background/shop.png");
+        this.game = game;
+
+        background = new MovingBackground(
+                "background/shop.png"
+        );
+
         font = new BitmapFont();
-        skinElements = new Skin[] {
-                spring, autumn, winter, summer
+        font.setColor(Color.WHITE);
+
+        buttonTexture = new Texture(
+                "button/button_bg.png"
+        );
+
+        skins = new Skin[] {
+
+                new Skin(
+                        "Обычная",
+                        0,
+                        "birdTiles/bird0.png"
+                ),
+
+                new Skin(
+                        "Осень",
+                        250,
+                        "Skins/autumn.png"
+                ),
+
+                new Skin(
+                        "Зима",
+                        500,
+                        "Skins/winter.png"
+                ),
+
+                new Skin(
+                        "Лето",
+                        1000,
+                        "Skins/summer.png"
+                )
         };
-
     }
+
     public String[] getSelectedSkinFramePaths() {
-        return skinElements[selectedSkin].getFramePaths();
+        return skins[selectedSkin].getFramePaths();
     }
 
-    public boolean buySkin() {
-        return buySkin(0);
+    private String getButtonText(int index) {
+
+        if (!purchased[index]) {
+            return "КУПИТЬ";
+        }
+
+        if (selectedSkin == index) {
+            return "ВЫБРАНА";
+        }
+
+        return "ВЫБРАТЬ";
     }
 
-    public boolean buySkin(int index) {
-
-        if (index < 0 || index >= skinElements.length)
-            return false;
+    private void buySkin(int index) {
 
         if (purchased[index]) {
             selectedSkin = index;
-            return true;
+            return;
         }
 
-        int price = skinElements[index].getPrice();
+        int price = skins[index].getPrice();
 
-        if (coins < price)
-            return false;
+        if (game.coins >= price) {
 
-        coins -= price;
-        purchased[index] = true;
-        selectedSkin = index;
+            game.coins -= price;
 
-        return true;
+            purchased[index] = true;
+
+            selectedSkin = index;
+        }
     }
-
 
     @Override
     public void show() {
-
     }
 
     @Override
     public void render(float delta) {
+
         if (Gdx.input.justTouched()) {
-            Vector3 touch = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
-            touch.set(Gdx.input.getX(), Gdx.input.getY(), 0);
-            myGdxGame.camera.unproject(touch);
 
+            Vector3 touch = new Vector3(
+                    Gdx.input.getX(),
+                    Gdx.input.getY(),
+                    0
+            );
 
-            for (int i = 0; i < skinElements.length; i++) {
+            game.camera.unproject(touch);
 
-                Skin skin = skinElements[i];
+            // Кнопка назад
+            if (touch.x >= 20 && touch.x <= 170 &&
+                    touch.y >= 15 && touch.y <= 85) {
 
-                float[] cardX = new float[0];
-                float x = cardX[i];
-                float[] cardY = new float[0];
-                float y = cardY[i];
+                game.setScreen(game.screenMenu);
+                return;
+            }
 
-                // Название сверху
-                BitmapFont titleFont = null;
-                GlyphLayout title =
-                        new GlyphLayout(titleFont, skin.getName());
+            // Кнопки покупки и выбора
+            for (int i = 0; i < skins.length; i++) {
 
-                titleFont.draw(
-                        myGdxGame.batch,
-                        title,
-                        x + (CARD_WIDTH - title.width) / 2f,
-                        y + CARD_HEIGHT - 18
-                );
+                float buttonX = cardX[i] + 330;
+                float buttonY = cardY[i] + 35;
 
-                // Три изображения птицы
-                float previewY = y + 100;
+                if (touch.x >= buttonX &&
+                        touch.x <= buttonX + buttonWidth &&
+                        touch.y >= buttonY &&
+                        touch.y <= buttonY + buttonHeight) {
 
-                for (int pose = 0; pose < 3; pose++) {
-
-                    float px = x + 48 + pose * 150;
-
-                    skin.drawFrame(
-                            myGdxGame.batch,
-                            pose,
-                            px,
-                            previewY,
-                            PREVIEW_WIDTH,
-                            PREVIEW_HEIGHT
-                    );
+                    buySkin(i);
+                    break;
                 }
-
-                // Кнопка покупки
-                float buttonX =
-                        x + (CARD_WIDTH - BUTTON_WIDTH) / 2f;
-
-                float buttonY = y + 10;
-
-                TextureRegion buttonTexture = null;
-                myGdxGame.batch.draw(
-                        buttonTexture,
-                        buttonX,
-                        buttonY,
-                        BUTTON_WIDTH,
-                        BUTTON_HEIGHT
-                );
-
-                // Текст кнопки
-                font.getData().setScale(1.15f);
-
-                GlyphLayout action =
-                        new GlyphLayout(font, getButtonText(i));
-
-                font.draw(
-                        myGdxGame.batch,
-                        action,
-                        buttonX + (BUTTON_WIDTH - action.width) / 2f,
-                        buttonY + 48
-                );
-
-                // Цена внизу
-                String priceText =
-                        skin.getPrice() == 0
-                                ? "БЕСПЛАТНО"
-                                : skin.getPrice() + " МОНЕТ";
-
-                font.getData().setScale(0.9f);
-
-                GlyphLayout price =
-                        new GlyphLayout(font, priceText);
-
-                font.draw(
-                        myGdxGame.batch,
-                        price,
-                        buttonX + (BUTTON_WIDTH - price.width) / 2f,
-                        buttonY + 17
-                );
             }
         }
 
-        myGdxGame.camera.update();
-        myGdxGame.batch.setProjectionMatrix((myGdxGame.camera.combined));
+        game.camera.update();
 
-        myGdxGame.batch.begin();
-        background.draw(myGdxGame.batch);
-        font.draw(myGdxGame.batch, "Coins: " + myGdxGame.coins, 20, 700);
+        game.batch.setProjectionMatrix(
+                game.camera.combined
+        );
+
+        ScreenUtils.clear(0, 0, 0, 1);
+
+        game.batch.begin();
+
+        background.draw(game.batch);
+
+        // Заголовок
+        font.getData().setScale(2);
+        font.draw(game.batch, "MАГАЗИН ПТИЧЕК", 450, 690);
+
+        font.getData().setScale(1.5f);
+        font.draw(game.batch,
+                "Монеты: " + game.coins,
+                950,
+                690
+        );
+
+        // Карточки птиц
         for (int i = 0; i < skins.length; i++) {
-            font.draw(myGdxGame.batch, skins[i], 20, buttonY[i] + 30);
-            String btnText = getButtonText(i);
-            font.draw(myGdxGame.batch, skins[i], 10, buttonX[i] + 30);
-            skinElements[i].draw(myGdxGame.batch);
 
+            float x = cardX[i];
+            float y = cardY[i];
+
+            // Картинка птицы
+            skins[i].drawFrame(
+                    game.batch,
+                    0,
+                    x + 30,
+                    y + 45,
+                    180,
+                    130
+            );
+
+            // Название
+            font.getData().setScale(1.6f);
+
+            font.draw(
+                    game.batch,
+                    skins[i].getName(),
+                    x + 240,
+                    y + 165
+            );
+
+            // Кнопка
+            float buttonX = x + 330;
+            float buttonY = y + 35;
+
+            game.batch.draw(
+                    buttonTexture,
+                    buttonX,
+                    buttonY,
+                    buttonWidth,
+                    buttonHeight
+            );
+
+            // Текст кнопки
+            font.getData().setScale(1.1f);
+
+            font.draw(
+                    game.batch,
+                    getButtonText(i),
+                    buttonX + 20,
+                    buttonY + 35
+            );
+
+            // Цена
+            font.getData().setScale(1f);
+
+            font.draw(
+                    game.batch,
+                    skins[i].getPrice() + " монет",
+                    x + 245,
+                    y + 95
+            );
         }
-        myGdxGame.batch.end();
 
+        // Назад
+        font.getData().setScale(1.2f);
+        font.draw(game.batch, "НАЗАД", 35, 55);
+
+        game.batch.end();
     }
-    private String getButtonText(int index) {
-
-        if (!purchased[index])
-            return "КУПИТЬ";
-
-        return selectedSkin == index
-                ? "ВЫБРАНА"
-                : "ВЫБРАТЬ";
-    }
-
-
-
-
-
-
-
-
-
-
-
 
     @Override
     public void resize(int width, int height) {
-        myGdxGame.camera.viewportWidth = width;
-        myGdxGame.camera.viewportHeight = height;
-        myGdxGame.camera.update();
-
     }
 
     @Override
     public void pause() {
-
     }
 
     @Override
     public void resume() {
-
     }
 
     @Override
     public void hide() {
-
     }
 
     @Override
     public void dispose() {
-            buttonShop.dispose();
-            font.dispose();
 
+        background.dispose();
+        font.dispose();
+        buttonTexture.dispose();
+
+        for (Skin skin : skins) {
+            skin.dispose();
+        }
     }
 }

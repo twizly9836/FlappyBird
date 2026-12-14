@@ -51,6 +51,7 @@ public class Bird {
                 new Texture("birdTiles/bird0.png"),
                 new Texture("birdTiles/bird1.png"),
                 new Texture("birdTiles/bird2.png"),
+
         };
     }
 
@@ -118,16 +119,22 @@ public class Bird {
                 imagePath
         });
     }
-
     public void setSkin(String[] paths) {
 
-        if (paths == null || paths.length == 0)
+        if (paths == null || paths.length == 0) {
             return;
+        }
 
-        String[] selectedSkinPaths = new String[0];
-        if (selectedSkinPaths != null &&
-                selectedSkinPaths[0].equals(paths[0]))
+        if (selectedSkinPath != null &&
+                java.util.Arrays.equals(selectedSkinPath, paths)) {
             return;
+        }
+
+        Texture[] newFrames = new Texture[paths.length];
+
+        for (int i = 0; i < paths.length; i++) {
+            newFrames[i] = new Texture(paths[i]);
+        }
 
         if (selectedSkinFrames != null) {
             for (Texture texture : selectedSkinFrames) {
@@ -135,14 +142,10 @@ public class Bird {
             }
         }
 
-        selectedSkinPaths = paths.clone();
-
-        selectedSkinFrames = new Texture[paths.length];
-
-        for (int i = 0; i < paths.length; i++) {
-            selectedSkinFrames[i] = new Texture(paths[i]);
-        }
+        selectedSkinFrames = newFrames;
+        selectedSkinPath = paths.clone();
     }
+
 
 
 }
