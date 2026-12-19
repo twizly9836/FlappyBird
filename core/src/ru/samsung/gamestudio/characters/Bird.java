@@ -4,6 +4,7 @@ import static ru.samsung.gamestudio.MyGdxGame.SCR_HEIGHT;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Bird {
     private int jumpHeight;
@@ -67,28 +68,14 @@ public class Bird {
         }
     }
 
-    public void draw(Batch batch) {
-
-        int frameIndex = (frameCounter / 8) % 3;
-
-        if (selectedSkinFrames == null) {
-
-            batch.draw(
-                    framesArray[frameIndex],
-                    x, y, width, height
-            );
-
-        } else {
-
-            Texture frame =
-                    selectedSkinFrames[
-                            frameIndex % selectedSkinFrames.length
-                            ];
-
-            batch.draw(frame, x, y, width, height);
-        }
-
+    public void draw(SpriteBatch batch) {
         frameCounter++;
+
+
+        int frameIndex = (frameCounter / 8) % framesArray.length;
+        Texture currentFrame = framesArray[frameIndex];
+        batch.draw(currentFrame, x, y, width, height);
+
     }
 
     public void dispose() {

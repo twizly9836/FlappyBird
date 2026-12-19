@@ -79,6 +79,7 @@ public class ScreenGame implements Screen {
         }
 
         if (isGameOver) {
+            myGdxGame.coins += gamePoints;
             myGdxGame.screenRestart.gamePoints = gamePoints;
             myGdxGame.setScreen(myGdxGame.screenRestart);
         }

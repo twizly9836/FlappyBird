@@ -60,25 +60,25 @@ public class ScreenShop implements Screen {
         skins = new Skin[] {
 
                 new Skin(
-                        "Обычная",
+                        "Rare",
                         0,
                         "birdTiles/bird0.png"
                 ),
 
                 new Skin(
-                        "Осень",
+                        "Autumn",
                         250,
                         "Skins/autumn.png"
                 ),
 
                 new Skin(
-                        "Зима",
+                        "Winter",
                         500,
                         "Skins/winter.png"
                 ),
 
                 new Skin(
-                        "Лето",
+                        "Summer",
                         1000,
                         "Skins/summer.png"
                 )
@@ -92,14 +92,14 @@ public class ScreenShop implements Screen {
     private String getButtonText(int index) {
 
         if (!purchased[index]) {
-            return "КУПИТЬ";
+            return "Buy";
         }
 
         if (selectedSkin == index) {
-            return "ВЫБРАНА";
+            return "chosen";
         }
 
-        return "ВЫБРАТЬ";
+        return "choose";
     }
 
     private void buySkin(int index) {
@@ -177,11 +177,11 @@ public class ScreenShop implements Screen {
 
         // Заголовок
         font.getData().setScale(2);
-        font.draw(game.batch, "MАГАЗИН ПТИЧЕК", 450, 690);
+        font.draw(game.batch, "Magazin Bird", 450, 690);
 
         font.getData().setScale(1.5f);
         font.draw(game.batch,
-                "Монеты: " + game.coins,
+                "Point: " + game.coins,
                 950,
                 690
         );
@@ -239,7 +239,7 @@ public class ScreenShop implements Screen {
 
             font.draw(
                     game.batch,
-                    skins[i].getPrice() + " монет",
+                    skins[i].getPrice() + " point",
                     x + 245,
                     y + 95
             );
@@ -247,7 +247,7 @@ public class ScreenShop implements Screen {
 
         // Назад
         font.getData().setScale(1.2f);
-        font.draw(game.batch, "НАЗАД", 35, 55);
+        font.draw(game.batch, "Exit", 35, 55);
 
         game.batch.end();
     }
